@@ -1,0 +1,2090 @@
+[
+{
+"naziv": "HRT 1 HD (720p)",
+"id": "HRT4.hr@HD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "TV Nova (720p)",
+"id": "TVNova.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "STV (Croatia) (720p)",
+"id": "STV.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Diadora TV (720p)",
+"id": "DiadoraTV.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "N1 HR",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Radio Televizija Banovina (1080p) [Not 24/7]",
+"id": "RadioTelevizijaBanovina.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "SBTV (1080p) [Not 24/7]",
+"id": "SBTV.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Shift TV (1080p)",
+"id": "ShiftTV.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "TV Jadran (720p) [Not 24/7]",
+"id": "TVJadran.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Plava Vinkovačka",
+"id": "PlavaVinkovacka.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "N1 SERBIA",
+"id": "",
+"zemlje": [
+"RS",
+"BA",
+"HR",
+"SI",
+"ME",
+"MK"
+]
+},
+{
+"naziv": "N1 BIH",
+"id": "",
+"zemlje": [
+"RS",
+"BA",
+"HR",
+"SI",
+"ME",
+"MK"
+]
+},
+{
+"naziv": "Kurir (net)",
+"id": "",
+"zemlje": [
+"RS",
+"BA",
+"HR",
+"SI",
+"ME",
+"MK"
+]
+},
+{
+"naziv": "RTV 1 (net)",
+"id": "",
+"zemlje": [
+"RS",
+"BA",
+"HR",
+"SI",
+"ME",
+"MK"
+]
+},
+{
+"naziv": "RTV 2 (net)",
+"id": "",
+"zemlje": [
+"RS",
+"BA",
+"HR",
+"SI",
+"ME",
+"MK"
+]
+},
+{
+"naziv": "RTV HB (net)",
+"id": "",
+"zemlje": [
+"RS",
+"BA",
+"HR",
+"SI",
+"ME",
+"MK"
+]
+},
+{
+"naziv": "Nova (Serbia) (1080p)",
+"id": "Nova.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "RTS Svet (720p)",
+"id": "RTSSvet.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "RTS 2 (720p) [Not 24/7]",
+"id": "RTS2.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "Novosadska TV (1080p)",
+"id": "NovosadskaTV.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "RTV Bap (768p)",
+"id": "RTVBap.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "RTV Novi Pazar (1080p)",
+"id": "RTVNoviPazar.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "SOS Kanal Plus (720p)",
+"id": "SOSKanalPlus.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "TV Kragujevac (576p)",
+"id": "TVKragujevac.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "TV Jefimija (576p)",
+"id": "TVJefimija.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "Sci Fi (Serbia) (720p)",
+"id": "SciFi.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "Televizija 5 (576p)",
+"id": "Televizija5.ba@SD",
+"zemlje": [
+"BA"
+]
+},
+{
+"naziv": "TV SLO 1 HD",
+"id": "TVSLO1.si@HD",
+"zemlje": [
+"SI"
+]
+},
+{
+"naziv": "TV SLO 2 HD",
+"id": "TVSLO2.si@HD",
+"zemlje": [
+"SI"
+]
+},
+{
+"naziv": "TVCG MNE (1080p)",
+"id": "TVCGMNE.me@HD",
+"zemlje": [
+"ME"
+]
+},
+{
+"naziv": "TV Niksic (720p)",
+"id": "TVNiksic.me@HD",
+"zemlje": [
+"ME"
+]
+},
+{
+"naziv": "M-Net Info",
+"id": "MNetInfo.mk@SD",
+"zemlje": [
+"MK"
+]
+},
+{
+"naziv": "Zdf",
+"id": "",
+"zemlje": [
+"DE",
+"AT"
+]
+},
+{
+"naziv": "Rtl Zwei",
+"id": "",
+"zemlje": [
+"DE",
+"AT"
+]
+},
+{
+"naziv": "Vox",
+"id": "",
+"zemlje": [
+"DE",
+"AT"
+]
+},
+{
+"naziv": "Das Erste HD (1080p)",
+"id": "DasErste.de@HD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "WDR Fernsehen (720p)",
+"id": "WDRFernsehen.de@Koln",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "NDR Fernsehen (720p)",
+"id": "NDRFernsehen.de@Hamburg",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "ORF 2 (720p)",
+"id": "ORF2.at@SD",
+"zemlje": [
+"AT"
+]
+},
+{
+"naziv": "Steiermark TV (1080p)",
+"id": "SteiermarkTV.at@SD",
+"zemlje": [
+"AT"
+]
+},
+{
+"naziv": "kabel eins",
+"id": "kabeleins.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "ZDFinfo (720p)",
+"id": "ZDFinfo.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "ZDFneo (1080p)",
+"id": "ZDFneo.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "3sat",
+"id": "3sat.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "arte (Germany) HD",
+"id": "arte.de@HD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "tagesschau24 (720p)",
+"id": "tagesschau24.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "BR Fernsehen Sud (1080p)",
+"id": "BRFernsehen.de@Sud",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "SWR Fernsehen HD",
+"id": "SWRFernsehenHD.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "MDR Fernsehen Thuringen",
+"id": "MDRFernsehen.de@Thuringen",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "ProSieben (1080p)",
+"id": "ProSieben.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "Nitro",
+"id": "Nitro.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "RTL Super HD (576p)",
+"id": "RTLSuper.de@HD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "sixx",
+"id": "sixx.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "n-tv",
+"id": "ntv.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "WELT",
+"id": "WELT.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "Comedy Central (Germany)",
+"id": "ComedyCentral.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "ServusTV (576p)",
+"id": "ServusTV.at@SD",
+"zemlje": [
+"AT"
+]
+},
+{
+"naziv": "bbc news",
+"id": "",
+"zemlje": [
+"HR",
+"UK",
+"DE",
+"US"
+]
+},
+{
+"naziv": "Al Jazeera English (1080p)",
+"id": "AlJazeera.qa@English",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "DW English (1080p)",
+"id": "DW.de@English",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "Euronews English HD",
+"id": "EuronewsEnglish.fr@HD",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Bloomberg TV (1080p)",
+"id": "BloombergTV.us@US",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Sky News Weather (720p)",
+"id": "SkyNewsWeather.uk@SD",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "CNN International (1080p)",
+"id": "CNNInternational.us@Europe",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Sky News",
+"id": "SkyNews.ie@SD",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Bloomberg TV Europe (720p)",
+"id": "BloombergTV.us@Europe",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "CNBC Europe (720p)",
+"id": "CNBCEurope.uk@SD",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "France 24 English (1080p)",
+"id": "France24.fr@English",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "ABC News Live 1 (1080p)",
+"id": "ABCNewsLive1.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "NBC News NOW (1080p)",
+"id": "NBCNewsNOW.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Reuters TV (1080p)",
+"id": "ReutersTV.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Paramount Network (United States) (1080p)",
+"id": "ParamountNetwork.us@East",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "AMC Thrillers (1080p)",
+"id": "AMCThrillers.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Hallmark Movies & More (1080p)",
+"id": "HallmarkMoviesMore.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Stories by AMC (1080p)",
+"id": "StoriesbyAMC.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "BBC Drama US (1080p)",
+"id": "BBCDrama.uk@US",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "BBC One (720p)",
+"id": "BBCOne.uk@London",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "BBC Two HD (720p)",
+"id": "BBCTwo.uk@HD",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "Channel 4 (United Kingdom) (576p)",
+"id": "Channel4.uk@UK",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "MTV (United States) (1080p)",
+"id": "MTV.us@East",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "NBC Comedy Vault (1080p)",
+"id": "NBCComedyVault.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "MovieSphere (1080p)",
+"id": "MovieSphere.us@US",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "CNN Originals (1080p)",
+"id": "CNNOriginals.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Top Gear",
+"id": "TopGear.uk",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "BBC Earth",
+"id": "BBCEarth.uk",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "History Hit",
+"id": "HistoryHit.uk",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "Crime Investigation (USA)",
+"id": "",
+"zemlje": [
+"HR",
+"UK",
+"DE",
+"US"
+]
+},
+{
+"naziv": "BBC Earth US (1080p)",
+"id": "BBCEarth.uk@US",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "National Geographic (United States) (720p)",
+"id": "NationalGeographic.us@East",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "History (United States) (720p)",
+"id": "History.us@East",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "History Hit (1080p)",
+"id": "HistoryHit.uk@SD",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "Animal Planet (United States) (720p)",
+"id": "AnimalPlanet.us@East",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Love Nature (1080p)",
+"id": "LoveNature.ca@SD",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "NatureTime (1080p)",
+"id": "NatureTime.ca@SD",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Documentary+ (1080p)",
+"id": "DocumentaryPlus.us@US",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Bloomberg Originals (1080p)",
+"id": "BloombergOriginals.us@US",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Wedo Big Stories (1080p)",
+"id": "WedoBigStories.ch@SD",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "DMAX (Germany) HD (576p)",
+"id": "DMAX.de@HD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "kabel eins Doku (720p)",
+"id": "kabeleinsDoku.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "Crime 360 (1080p)",
+"id": "Crime360.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Axn adria",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "FILMBOX+ Emotion Adria (720p)",
+"id": "FILMBOXPlusEmotion.pl@Adria",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "FILMBOX+ Hits Adria (720p)",
+"id": "FILMBOXPlusHits.pl@Adria",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "FILMBOX+ Love & Crime Adria (720p)",
+"id": "FILMBOXPlusLoveCrime.pl@Adria",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Star Channel International (720p)",
+"id": "StarChannelInternational.gr@HD",
+"zemlje": []
+},
+{
+"naziv": "Eurosport 1 (1080p)",
+"id": "Eurosport1.fr@France",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Eurosport 2 (1080p)",
+"id": "Eurosport2.fr@France",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Red Bull TV (1080p)",
+"id": "RedBullTV.at@EUMENA",
+"zemlje": [
+"AT"
+]
+},
+{
+"naziv": "FIFA+ (1080p)",
+"id": "FIFAPlus.uk@English",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "Eurovision Sport (1080p)",
+"id": "EurovisionSport.uk@Europe",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "ORF Sport+",
+"id": "ORFSportPlus.at@SD",
+"zemlje": [
+"AT"
+]
+},
+{
+"naziv": "Sport1 (Germany) (540p)",
+"id": "Sport1.de@SD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "Tennis Channel (1080p)",
+"id": "TennisChannel.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "beIN SPORTS XTRA (1080p)",
+"id": "beINSPORTSXTRA.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "NBC Sports NOW (1080p)",
+"id": "NBCSportsNOW.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Stadium (1080p)",
+"id": "Stadium.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Nicktoons (United States) (720p)",
+"id": "Nicktoons.us@East",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Bravo! Kids TV",
+"id": "BravoKidsTV.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "KiKA HD",
+"id": "KiKA.de@HD",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "KRONOHIT",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"SI",
+"UK"
+]
+},
+{
+"naziv": "CMC",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"SI",
+"UK"
+]
+},
+{
+"naziv": "Extra tv",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"SI",
+"UK"
+]
+},
+{
+"naziv": "Klape i Tambure",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"SI",
+"UK"
+]
+},
+{
+"naziv": "Golica Tv",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"SI",
+"UK"
+]
+},
+{
+"naziv": "DanceHits 80",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"SI",
+"UK"
+]
+},
+{
+"naziv": "Now 90s",
+"id": "Now80s.uk",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "IDJTV (576p)",
+"id": "IDJTV.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "DM Sat (576p)",
+"id": "DMSat.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "TDI Radio TV (720p)",
+"id": "TDIRadioTV.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "ZICO TV (720p)",
+"id": "ZICOTV.rs@SD",
+"zemlje": [
+"RS"
+]
+},
+{
+"naziv": "Folx Slovenija",
+"id": "FolxSlovenija.si@SD",
+"zemlje": [
+"SI"
+]
+},
+{
+"naziv": "TopEstrada TV (720p)",
+"id": "TopEstradaTV.mk@SD",
+"zemlje": [
+"MK"
+]
+},
+{
+"naziv": "Moskva 24 (1080p)",
+"id": "Moskva24.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Russia-K HD (1080p)",
+"id": "RussiaK.ru@HD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "REN TV (576p)",
+"id": "RENTV.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Zvezda HD (1080p)",
+"id": "Zvezda.ru@HD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Mir 24 (1080p)",
+"id": "Mir24.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "RT Documentary Russian (1080p)",
+"id": "RTDocumentary.ru@Russian",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Match! Ultra (1080p)",
+"id": "MatchUltra.ru@4K",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Match! Premier (576p)",
+"id": "MatchPremier.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Spas (576p)",
+"id": "Spas.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Muz-TV (1080p)",
+"id": "MuzTV.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "RU.TV (1080p)",
+"id": "RUTV.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Kino TV HD (1080p)",
+"id": "KinoTV.ru@HD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "KinoHit (1080p)",
+"id": "KinoHit.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Domashniy (576p)",
+"id": "Domashniy.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "2x2 (576p)",
+"id": "2x2.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Bravo",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Happy Fm Party",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Antena Zagreb",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Otvoreni radio",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Radio EXTRA FM Zagreb",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Radio kaj",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Radio Kneginec",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Radio Max",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Radio Megaton",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Radio banovina",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Radio Zlatar",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Radio Stubica",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Zagorski radio",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "HRT 1",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Nova TV",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "HRT Vijesti (YouTube)",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "24sata (YouTube)",
+"id": "",
+"zemlje": [
+"HR",
+"UK",
+"DE",
+"US"
+]
+},
+{
+"naziv": "HRT 4 HD (720p)",
+"id": "HRT4.hr@HD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "HRT 1 Ⓖ",
+"id": "HRT1.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "HRT 2 Ⓖ",
+"id": "HRT2.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Osječka televizija (OSTV) Ⓢ",
+"id": "OSTV.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Libertas TV",
+"id": "LibertasTV.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "RTV HB Ⓢ",
+"id": "RTVHB.ba",
+"zemlje": [
+"BA"
+]
+},
+{
+"naziv": "RTV BN",
+"id": "BNTV.ba",
+"zemlje": [
+"BA"
+]
+},
+{
+"naziv": "Newsmax Balkans",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "HRT 1",
+"id": "HRT1.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "HRT 2",
+"id": "HRT2.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "HRT 3",
+"id": "HRT3.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "HRT 4",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Rtl",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Nova tv",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "DMC TV",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"SI",
+"UK"
+]
+},
+{
+"naziv": "bloomberg",
+"id": "",
+"zemlje": [
+"HR",
+"UK",
+"DE",
+"US"
+]
+},
+{
+"naziv": "Prva",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Nova S",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Pink",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "M (net)",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Narodna",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "RT Balkan (net)",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "RTRS (net)",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "RTV Zenica (net)",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Red (net)",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Erste",
+"id": "",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "RTl",
+"id": "",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "Orf 1",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Moscow 24",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Antena Hit",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Antena Dance",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Antena Rock",
+"id": "",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Bambi (1942)",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Tom and Jery",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "sky f1",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "CRIME_INVESTIGATION",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Disney",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Eurosport 1 UK",
+"id": "",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "National Geographic (Croatia) (1080p)",
+"id": "NationalGeographic.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Viasat Kino (Ukraine) Balkan (1080p)",
+"id": "ViasatKino.ua@Balkan",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Fox Life (576p)",
+"id": "FoxLife.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "Star Comedy",
+"id": "StarComedy.pt@SD",
+"zemlje": []
+},
+{
+"naziv": "Man with a Plan DK",
+"id": "ManwithaPlan.se@DK",
+"zemlje": []
+},
+{
+"naziv": "Peretz International (576p)",
+"id": "PeretzInternational.ru@SD",
+"zemlje": [
+"RU"
+]
+},
+{
+"naziv": "SpongeBob SquarePants (720p)",
+"id": "SpongeBobSquarePants.us@CA",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "TeenNick (United States) (432p)",
+"id": "TeenNick.us@East",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Dora TV",
+"id": "DoraTV.us@CA",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Garfield and Friends",
+"id": "GarfieldandFriends.us@US",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Disney Junior (United States) (480p)",
+"id": "DisneyJunior.us@East",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "RTL",
+"id": "RTLCroatia.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "RTL 2",
+"id": "RTL2Croatia.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Sportska televizija Ⓖ",
+"id": "SportskaTV.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "RTL Kockica",
+"id": "RTLKockica.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Kanal Ri",
+"id": "KanalRi.hr",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "BHT 1 Ⓖ",
+"id": "BHT1.ba",
+"zemlje": [
+"BA"
+]
+},
+{
+"naziv": "BHT 1 Ⓢ Ⓖ",
+"id": "BHT1.ba",
+"zemlje": [
+"BA"
+]
+},
+{
+"naziv": "Televizija Republike Srpske (RTRS)",
+"id": "RTRSTV.ba",
+"zemlje": [
+"BA"
+]
+},
+{
+"naziv": "RTRS PLUS Ⓢ",
+"id": "RTRSplus.ba",
+"zemlje": [
+"BA"
+]
+},
+{
+"naziv": "SuperTV",
+"id": "SuperTV.ba",
+"zemlje": [
+"BA"
+]
+},
+{
+"naziv": "CMC TV (1080p)",
+"id": "CMCTV.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Klape i Tambure TV (1080p)",
+"id": "KlapeiTambureTV.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Libertas TV (1080p)",
+"id": "LibertasTV.hr@SD",
+"zemlje": [
+"HR"
+]
+},
+{
+"naziv": "Euronews English (720p)",
+"id": "EuronewsEnglish.fr@SD",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "NHK World Premium (720p)",
+"id": "NHKWorldPremium.jp@SD",
+"zemlje": []
+},
+{
+"naziv": "CBS News 24/7 (720p)",
+"id": "CBSNews247.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "ORF III HD (720p)",
+"id": "ORFIII.at@HD",
+"zemlje": [
+"AT"
+]
+},
+{
+"naziv": "Kronehit (1080p)",
+"id": "Kronehit.at@SD",
+"zemlje": [
+"AT"
+]
+},
+{
+"naziv": "Real Wild (1080p)",
+"id": "RealWild.uk@SD",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "PBS Nature (1080p)",
+"id": "PBSNature.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Top Gear (1080p)",
+"id": "TopGear.uk@SD",
+"zemlje": [
+"UK"
+]
+},
+{
+"naziv": "Curiosity NOW EN (1080p)",
+"id": "CuriosityNOW.de@EN",
+"zemlje": [
+"DE"
+]
+},
+{
+"naziv": "Total Crime (1080p)",
+"id": "TotalCrime.ca@CA",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "Docurama (1080p)",
+"id": "Docurama.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "Fight Network (1080p)",
+"id": "FightNetwork.ca@SD",
+"zemlje": [
+"HR",
+"RS",
+"BA",
+"SI",
+"ME",
+"MK",
+"DE",
+"AT",
+"UK",
+"US",
+"RU"
+]
+},
+{
+"naziv": "PBS Kids (720p)",
+"id": "PBSKids.us@SD",
+"zemlje": [
+"US"
+]
+},
+{
+"naziv": "BBC Kids (720p)",
+"id": "BBCKids.us@SD",
+"zemlje": [
+"US"
+]
+}
+]
