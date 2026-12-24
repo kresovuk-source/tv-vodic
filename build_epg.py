@@ -36,6 +36,11 @@ LANG = {"HR": "hr", "RS": "sr", "BA": "bs", "SI": "sl", "ME": "sr", "MK": "mk", 
         "UK": "en", "US": "en", "RU": "ru"}
 
 
+# ispravni logotipi za kanale kojima izvor šalje krivi: (zemlja, ključ) -> slika
+NOVA_HR = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/croatia/nova-hr.png"
+LOGO = {("HR", "novatv"): NOVA_HR, ("BA", "novatv"): NOVA_HR}
+
+
 def clean(name):
     """Naziv bez oznake zemlje, kvalitete i napomena; uz njega zemlja ako piše u nazivu."""
     cc = None
@@ -134,6 +139,8 @@ def parse(args):
                 if k and (wanted is None or k in wanted):
                     ic = el.find("icon")
                     chans[el.get("id")] = (cc, k, name, ic.get("src") if ic is not None else None)
+                    if sid == "ie_ba" and k == "novatv":     # izvor tako zove bugarsku Novu
+                        chans[el.get("id")] = (cc, "novatelevision", "Nova Television", None)
                     if k == "novatv" and chans[el.get("id")][0] == "RS":      # Nova S danas se zove samo Nova
                         chans[el.get("id")] = (cc, "novas") + chans[el.get("id")][2:]
                 el.clear()
@@ -307,6 +314,9 @@ def main():
                 e["icon"] = e["icon"] or icon
                 e["lists"].append((sid + ("/mts" if "mts.rs" in (icon or "") else ""), ps))
 
+    for h, url in LOGO.items():
+        if h in pool:
+            pool[h]["icon"] = url
     fixed = fix_groups(pool)
     same = {}
     for (cc, k), e in pool.items():
