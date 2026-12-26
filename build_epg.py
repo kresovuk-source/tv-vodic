@@ -38,7 +38,44 @@ LANG = {"HR": "hr", "RS": "sr", "BA": "bs", "SI": "sl", "ME": "sr", "MK": "mk", 
 
 # ispravni logotipi za kanale kojima izvor šalje krivi: (zemlja, ključ) -> slika
 NOVA_HR = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/croatia/nova-hr.png"
-LOGO = {("HR", "novatv"): NOVA_HR, ("BA", "novatv"): NOVA_HR}
+HR_LOGO = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/croatia/%s-hr.png"
+LOGO = {("HR", "novatv"): NOVA_HR, ("BA", "novatv"): NOVA_HR, ("HR", "cmc"): HR_LOGO % "cmc-tv",
+        ("HR", "filmboxextra"): HR_LOGO % "filmbox-extra"}
+
+
+# još imena pod kojima liste vode naše kanale
+DRUGA_IMENA = {
+    "sportskatelevizija": ["SPTV"], "sportskatv": ["SPTV"], "mrezatvzagreb": ["Mreža TV", "Mreža"],
+    "cinestartv1": ["CineStar TV", "CineStar 1"], "cinestartv2": ["CineStar 2"], "cinestartvfantasy": ["CineStar Fantasy"],
+    "cinestartvactionandthriller": ["CineStar TV Action", "CineStar Action", "CineStar Action & Thriller"],
+    "cinestartvcomedyandfamily": ["CineStar TV Comedy", "CineStar Comedy", "CineStar Comedy & Family"],
+    "cinestartvpremiere1": ["CineStar Premiere 1"], "cinestartvpremiere2": ["CineStar Premiere 2"],
+    "hrtint": ["HRT Int.", "HRT International"], "z1": ["Z1 TV", "Z1 televizija"]}
+# hrvatski kanali koje imaju samo vodiči drugih zemalja
+IZ_DRUGIH = {"hrtint": ("DE", "hrtint", "HRT Int"), "rtlcroatiaworld": ("RS", "rtlcroatiaworld", "RTL Croatia World"),
+             "z1": ("SI", "z1televizija", "Z1")}
+
+
+def fix_icon(u):
+    """A1 šalje "https://www.a1.hr/rasporedhttps://ssc.a1.hr/…/Discovery black.png": uzmi pravu adresu i sredi razmake."""
+    u = (u or "").strip()
+    i = u.rfind("https://")
+    return re.sub(r"\s", "%20", u[i:] if i > 0 else u) or None
+
+
+NASI = {"HR", "RS", "BA", "SI", "ME", "MK"}
+# njemački kanali koje i izvori za naše zemlje nose pod tim imenom; ALIAS bi ih spojio s hrvatskim RTL-om i RTL-om 2
+NJEMACKI = {"rtlzwei", "rtlii", "rtltelevision"}
+
+
+def raw_key(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def twin(name):
+    """"HRT 1hr", "RTL2 HRhr" -> naziv bez dometka; izvor tako duplira kanale, često s krivim programom."""
+    m = re.match(r"^(.*?[^\s])\s?(?:HR)?hr$", name)
+    return m.group(1).strip() if m and m.group(1).strip() else None
 
 
 def clean(name):
@@ -71,6 +108,7 @@ ALIAS = [(r"^htv(\d)$", r"hrt\1"), (r"^sk(\d+)$", r"sportklub\1"), (r"^sport(\d+
          (r"^ndrfernsehen$", "ndr"), (r"^swrfernsehen$", "swr"), (r"^mdrfernsehen$", "mdr"),
          (r"^(br|bayerisches)fernsehen(sud)?$", "br"), (r"^narodna$", "narodnatv"), (r"^extra$", "extratv"),
          (r"^nova$", "novatv"), (r"^cmctv$", "cmc"), (r"^klapeitamburetv$", "klapeitambure"),
+         (r"^cinestar(?!tv)(.+)$", r"cinestartv\1"),
          (r"^starchannelinternational$", "starchannel"), (r"^crimeinvestigation.*", "crimeandinvestigation")]
 
 
@@ -136,9 +174,12 @@ def parse(args):
                 name, cc = clean(n)
                 k = key(name)
                 cc = cc or cc0
+                if cc in NASI and raw_key(name) in NJEMACKI:
+                    el.clear()
+                    continue
                 if k and (wanted is None or k in wanted):
                     ic = el.find("icon")
-                    chans[el.get("id")] = (cc, k, name, ic.get("src") if ic is not None else None)
+                    chans[el.get("id")] = (cc, k, name, fix_icon(ic.get("src")) if ic is not None else None)
                     if sid == "ie_ba" and k == "novatv":     # izvor tako zove bugarsku Novu
                         chans[el.get("id")] = (cc, "novatelevision", "Nova Television", None)
                     if k == "novatv" and chans[el.get("id")][0] == "RS":      # Nova S danas se zove samo Nova
@@ -201,6 +242,26 @@ def fix_groups(pool):
     for e in pool.values():
         e["lists"] = [(g, [(p[0] - fix[g], p[1] - fix[g]) + p[2:] for p in ps] if g in fix else ps) for g, ps in e["lists"]]
     return fix
+
+
+def agree(a, b):
+    """Dio emisija iz b koje a ima u isto vrijeme pod istim naslovom; None ako se ne može usporediti."""
+    lo, hi = max(a[0][0], b[0][0]), min(a[-1][1], b[-1][1])
+    T = {}
+    for p in a:
+        T.setdefault(key(p[2]), []).append(p[0])
+    c = [p for p in b if lo <= p[0] < hi]
+    return sum(any(abs(t - p[0]) <= 900 for t in T.get(key(p[2]), ())) for p in c) / len(c) if len(c) >= 8 else None
+
+
+def drop_foreign(lists, near, far):
+    """Iz našeg kanala izbaci raspored istoimenog njemačkog kanala, ali samo ako postoji i pravi, domaći."""
+    if len(lists) < 2 or not far:
+        return lists
+    top = lambda ps, os_: max([agree(o, ps) or 0 for o in os_] or [0])
+    bad = [i for i, ps in enumerate(lists) if top(ps, far) >= .5 and top(ps, near) < .2]
+    good = [ps for i, ps in enumerate(lists) if i not in bad]
+    return good if any(top(ps, far) < .2 for ps in good) else lists
 
 
 EMPTY = re.compile(r"(?i)^\s*(najava programa|nema informacij.*|nema podataka.*|program nije dostupan|no information.*|tba)\s*\.?$")
@@ -311,9 +372,29 @@ def main():
             for cc, k, name, icon, ps in chans:
                 e = pool.setdefault((cc, k), {"names": [], "icon": None, "lists": []})
                 e["names"].append(name)
-                e["icon"] = e["icon"] or icon
+                if icon and "ssc.a1.hr" in icon:      # crni logotipi za bijelu podlogu: samo ako nema drugog
+                    e["spare"] = e.get("spare") or icon
+                else:
+                    e["icon"] = e["icon"] or icon
                 e["lists"].append((sid + ("/mts" if "mts.rs" in (icon or "") else ""), ps))
 
+    # duplikat hrvatskog kanala: izbaci ga ako pravi postoji, a vrati mu ime ako ga nema ni jedna druga zemlja
+    known = {k for _, k in pool}
+    for h in [h for h, e in pool.items() if h[0] == "HR" and twin(e["names"][0])]:
+        base = twin(pool[h]["names"][0])
+        if ("HR", key(base)) in pool:
+            del pool[h]
+        elif key(base) not in known:
+            e = pool.pop(h)
+            e["names"] = [base]
+            pool["HR", key(base)] = e
+    for k, (cc, k2, nm) in IZ_DRUGIH.items():
+        if ("HR", k) not in pool and (cc, k2) in pool:
+            pool["HR", k] = dict(pool[cc, k2], names=[nm])
+    for (cc, k), e in pool.items():
+        if not e["icon"] and cc in NASI:
+            e["icon"] = next((pool[c, k]["icon"] for c in ORDER if c in NASI and c != cc and (c, k) in pool and pool[c, k]["icon"]), None)
+        e["icon"] = e["icon"] or e.get("spare")
     for h, url in LOGO.items():
         if h in pool:
             pool[h]["icon"] = url
@@ -341,7 +422,7 @@ def main():
 
     os.makedirs(a.out, exist_ok=True)
     tmp = os.path.join(a.out, "epg.xml.gz.tmp")
-    used, owner, n_ch, n_pr = set(), {}, 0, 0
+    used, owner, n_ch, n_pr, dropped = set(), {}, 0, 0, []
     order = sorted(pool, key=lambda x: (ORDER.index(x[0]), x[1]))
     for h, ns in extra.items():
         for n in ns:
@@ -353,12 +434,22 @@ def main():
         for h in order:
             cc, k = h
             e = pool[h]
-            ps = merge([x[1] for x in e["lists"]], [x[1] for c2, e2 in same[k] if c2 != cc for x in e2["lists"]][:8])
+            own, others = [x[1] for x in e["lists"]], [(c2, x[1]) for c2, e2 in same[k] if c2 != cc for x in e2["lists"]]
+            if cc == "HR":
+                near = [q for c2, q in others if c2 in NASI]
+                kept = drop_foreign(own, near, [q for c2, q in others if c2 not in NASI])
+                if len(kept) < len(own):
+                    dropped.append(e["names"][0])
+                    own, others = kept, [(cc, q) for q in near]
+            ps = merge(own, [q for _, q in others][:8])
             base = "%s.%s" % (k, cc.lower())
             all_ids = [i for i in dict.fromkeys(by.get(h, []) + [base]) if i not in used]
             used.update(all_ids)
             nm = e["names"][0]
-            names = [n for n in variants(nm, cc, plain[k] == cc) if owner.setdefault(n.lower(), h) == h]
+            known_as = variants(nm, cc, plain[k] == cc)
+            for n in DRUGA_IMENA.get(k, []) if cc == "HR" else []:
+                known_as += variants(n, cc, True)
+            names = [n for n in known_as if owner.setdefault(n.lower(), h) == h]
             names = list(dict.fromkeys(["%s (%s)" % (nm, cc)] + extra.get(h, []) + names))
             for x, i in enumerate(all_ids):
                 f.write("<channel id=%s>" % quoteattr(i))
@@ -391,10 +482,11 @@ def main():
              "Po zemljama: " + ", ".join("%s %d" % (c, per[c]) for c in ORDER if c in per),
              "Nedostupni izvori: " + (", ".join(failed) or "nijedan"),
              "Ispravljeni pomaci: " + (", ".join("%s %+.2f h" % (g, -o / 3600) for g, o in fixed.items()) or "nijedan"),
+             "Izbačen strani raspored: " + (", ".join(dropped) or "nigdje"),
              "Kanali s playliste: %d od %d" % (hits, len(report)), "", "Bez vodiča:"]
     lines += ["  " + n for n, h in report if not h]
     lines += ["", "Spojeno:"] + ["  %s -> %s (%s)" % (n, pool[h]["names"][0], h[0]) for n, h in report if h]
-    print("\n".join(lines[:6]), "\ntrajanje %.0f s" % (time.time() - t0))
+    print("\n".join(lines[:7]), "\ntrajanje %.0f s" % (time.time() - t0))
     if n_ch < MIN_CHANNELS:
         os.remove(tmp)
         sys.exit("Premalo kanala (%d) - stari vodič ostaje na mjestu." % n_ch)
