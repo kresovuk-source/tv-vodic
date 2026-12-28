@@ -37,11 +37,17 @@ LANG = {"HR": "hr", "RS": "sr", "BA": "bs", "SI": "sl", "ME": "sr", "MK": "mk", 
         "UK": "en", "US": "en", "RU": "ru"}
 
 
-# ispravni logotipi za kanale kojima izvor šalje krivi: (zemlja, ključ) -> slika
+# ispravni logotipi za kanale kojima izvor šalje krivi, crnu kvačicu ili mrtvu sliku: (zemlja, ključ) -> slika
 NOVA_HR = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/croatia/nova-hr.png"
 HR_LOGO = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/croatia/%s-hr.png"
+RS_LOGO = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/serbia/%s-rs.png"
 LOGO = {("HR", "novatv"): NOVA_HR, ("BA", "novatv"): NOVA_HR, ("HR", "cmc"): HR_LOGO % "cmc-tv",
-        ("HR", "filmboxextra"): HR_LOGO % "filmbox-extra"}
+        ("HR", "filmboxextra"): HR_LOGO % "filmbox-extra", ("HR", "jugoton"): HR_LOGO % "jugoton-tv",
+        ("HR", "sportklub1"): HR_LOGO % "sportklub-1", ("HR", "n1"): HR_LOGO % "n1",
+        ("HR", "24kitchen"): RS_LOGO % "24-kitchen", ("HR", "disneychannel"): RS_LOGO % "disney-channel",
+        ("HR", "disneyjunior"): RS_LOGO % "disney-jr", ("HR", "nicktoons"): RS_LOGO % "nick-toons",
+        ("HR", "discoverychannel"): "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/discovery-channel-nl.png",
+        ("HR", "toonkids"): "https://toontv.net/wp-content/uploads/2021/03/toon-logo.png"}
 # izvor hrvatskom HTV-u stavlja logotip vijetnamskog HTV-a, a drugima tamnoplave brojke; svi HRT kanali dobivaju pravi
 LOGO_HRT = {"hrt1": "1", "hrt1si": "1", "hrttv1": "1", "hrt2": "2", "hrt2si": "2", "hrt3": "3", "hrt4": "4", "hrt4cr": "4",
             "hrtint": "int", "hrthtvint": "int"}
@@ -149,19 +155,32 @@ def when(v):
     return int(t - (1 if z[0] == "+" else -1) * (int(z[1:3]) * 3600 + int(z[3:]) * 60))
 
 
+FETCH_S = 180      # najviše po izvoru: spor izvor koji šalje na kapaljku ne smije zaustaviti cijeli vodič
+
+
 def fetch(item):
     sid, url = item[0], item[1][0]
-    err = None
+    err, end = None, time.monotonic() + FETCH_S
     for i in range(3):
         try:
-            r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60)
-            b = r.read(80_000_000)
+            r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30)
+            b = bytearray()
+            while len(b) < 80_000_000:
+                part = r.read1(1 << 20)
+                if not part:
+                    break
+                b += part
+                if time.monotonic() > end:
+                    raise TimeoutError("prespor izvor")
+            if r.length:                          # veza prekinuta prije kraja datoteke
+                raise ValueError("nedostaje %d bajtova" % r.length)
+            b = bytes(b)
             if b[:2] != b"\x1f\x8b":
                 raise ValueError("nije gzip")
             return sid, b, None
         except Exception as e:
             err = str(e)
-            if "404" in err:
+            if "404" in err or time.monotonic() > end:
                 break
             time.sleep(3 * (i + 1))
     return sid, None, err
