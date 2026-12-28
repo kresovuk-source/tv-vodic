@@ -42,6 +42,9 @@ NOVA_HR = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/cro
 HR_LOGO = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/croatia/%s-hr.png"
 LOGO = {("HR", "novatv"): NOVA_HR, ("BA", "novatv"): NOVA_HR, ("HR", "cmc"): HR_LOGO % "cmc-tv",
         ("HR", "filmboxextra"): HR_LOGO % "filmbox-extra"}
+# izvor hrvatskom HTV-u stavlja logotip vijetnamskog HTV-a, a drugima tamnoplave brojke; svi HRT kanali dobivaju pravi
+LOGO_HRT = {"hrt1": "1", "hrt1si": "1", "hrttv1": "1", "hrt2": "2", "hrt2si": "2", "hrt3": "3", "hrt4": "4", "hrt4cr": "4",
+            "hrtint": "int", "hrthtvint": "int"}
 
 
 # još imena pod kojima liste vode naše kanale
@@ -432,14 +435,13 @@ def main():
         if not e["icon"] and cc in NASI:
             e["icon"] = next((pool[c, k]["icon"] for c in ORDER if c in NASI and c != cc and (c, k) in pool and pool[c, k]["icon"]), None)
         e["icon"] = e["icon"] or e.get("spare")
-    for h, url in LOGO.items():
-        if h in pool:
-            pool[h]["icon"] = url
     fixed = fix_groups(pool)
     fresh = len(pool)
     old = blobs.pop("prije", None) or fetch(("prije", (PRIJE,)))[1]
     kept_old = previous(old, lo, hi, now, set(pool)) if old else {}
     pool.update(kept_old)
+    for (cc, k), e in pool.items():
+        e["icon"] = LOGO.get((cc, k)) or (HR_LOGO % ("hrt-" + LOGO_HRT[k]) if k in LOGO_HRT else e["icon"])
     same = {}
     for (cc, k), e in pool.items():
         same.setdefault(k, []).append((cc, e))
