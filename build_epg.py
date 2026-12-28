@@ -6,7 +6,7 @@
 --cache  koristi već skinute datoteke iz mape (za probu), inače skida svježe.
 kanali.json (nazivi i tvg-id s playliste, bez adresa streamova) daje točna imena za spajanje.
 """
-import argparse, datetime as dt, functools, gzip, io, json, os, re, sys, time, unicodedata, urllib.request
+import argparse, datetime as dt, functools, gzip, io, json, os, re, sys, time, unicodedata, urllib.request, zlib
 import xml.etree.ElementTree as ET
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from xml.sax.saxutils import escape, quoteattr
@@ -22,8 +22,8 @@ SOURCES = {
     "es_HR1": (ES % "HR1", "HR", True), "es_RS1": (ES % "RS1", "RS", True), "es_BA1": (ES % "BA1", "BA", True),
     "es_DE1": (ES % "DE1", "DE", True), "es_AT1": (ES % "AT1", "AT", True),
     "es_SPORTKLUB1": (ES % "SPORTKLUB1", "HR", True),
-    "ie_gb": (IE % "gb", "UK", False), 
-    "ie_ru": (IE % "ru", "RU", False), "es_UK1": (ES % "UK1", "UK", False), "es_US2": (ES % "US2", "US", False),
+    "es_UK1": (ES % "UK1", "UK", True), "es_IE1": (ES % "IE1", "UK", True),        # irski nosi iste britanske kanale
+    "es_US2": (ES % "US2", "US", True), "ie_ru": (IE % "ru", "RU", True),
 }
 ORDER = ["HR", "RS", "BA", "SI", "ME", "MK", "DE", "AT", "UK", "US", "RU"]   # tko dobiva naziv bez oznake zemlje
 TAGS = {"HR": ["HR", "CRO"], "RS": ["RS", "SRB", "SR"], "BA": ["BA", "BIH", "BH"], "SI": ["SI", "SLO"],
@@ -31,6 +31,7 @@ TAGS = {"HR": ["HR", "CRO"], "RS": ["RS", "SRB", "SR"], "BA": ["BA", "BIH", "BH"
         "UK": ["UK"], "US": ["US", "USA"], "RU": ["RU"]}
 T2C = {t: c for c, ts in TAGS.items() for t in ts}
 TAG_RE = "|".join(sorted(T2C, key=len, reverse=True))
+PRIJE = "https://raw.githubusercontent.com/kresovuk-source/tv-vodic/epg/epg.xml.gz"      # zadnji objavljeni vodič
 DAYS, BACK_H, DESC_MAX, MIN_CHANNELS = 4, 6, 350, 700
 LANG = {"HR": "hr", "RS": "sr", "BA": "bs", "SI": "sl", "ME": "sr", "MK": "mk", "DE": "de", "AT": "de",
         "UK": "en", "US": "en", "RU": "ru"}
@@ -146,7 +147,7 @@ def when(v):
 
 
 def fetch(item):
-    sid, (url, _, _) = item
+    sid, url = item[0], item[1][0]
     err = None
     for i in range(3):
         try:
@@ -166,7 +167,7 @@ def fetch(item):
 def parse(args):
     sid, blob, lo, hi, wanted = args
     cc0 = SOURCES[sid][1]
-    chans, progs = {}, {}
+    chans, progs, broken = {}, {}, None
     try:
         for _, el in ET.iterparse(gzip.GzipFile(fileobj=io.BytesIO(blob))):
             if el.tag == "channel":
@@ -195,14 +196,43 @@ def parse(args):
                     progs.setdefault(el.get("channel"), []).append(
                         (a, b, title, (el.findtext("sub-title") or "").strip(), d, (el.findtext("category") or "").strip()))
                 el.clear()
-    except ET.ParseError as e:
-        print("  ! %s: XML prekinut (%s), uzimam pročitano" % (sid, e), file=sys.stderr)
+    except (ET.ParseError, EOFError, OSError, zlib.error) as e:
+        # izvor zna objaviti prerezanu datoteku; jedan takav ne smije srušiti cijeli vodič
+        broken = "XML prekinut" if isinstance(e, ET.ParseError) else "datoteka prerezana"
+        print("  ! %s: %s (%s), uzimam pročitano" % (sid, broken, e), file=sys.stderr)
     out = []
     for i, (cc, k, name, icon) in chans.items():
         ps = sorted(progs.get(i, []))
         if ps:
             out.append((cc, k, name, icon, ps))
-    return sid, out
+    return sid, out, broken
+
+
+def previous(blob, lo, hi, now, fresh):
+    """Kanali iz zadnjeg objavljenog vodiča kojih danas nema ni u jednom izvoru, dok im program ne istekne."""
+    chans, progs = {}, {}
+    try:
+        for _, el in ET.iterparse(gzip.GzipFile(fileobj=io.BytesIO(blob))):
+            if el.tag == "channel":
+                m = re.match(r"^(.+)\.([a-z]{2})$", el.get("id") or "")
+                n = re.match(r"^(.+) \(([A-Z]{2})\)$", el.findtext("display-name") or "")
+                if m and n and n.group(2) in ORDER and m.group(2) == n.group(2).lower():
+                    k, cc, ic = m.group(1), n.group(2), el.find("icon")
+                    # naše zemlje dijele kanale, pa je svjež program susjeda bolji od starog
+                    if not any((c, k) in fresh for c in (NASI if cc in NASI else {cc})) and key(clean(n.group(1))[0]) == k:
+                        chans[el.get("id")] = (n.group(2), k, n.group(1), ic.get("src") if ic is not None else None)
+                el.clear()
+            elif el.tag == "programme":
+                if el.get("channel") in chans:
+                    a, b = when(el.get("start")), when(el.get("stop"))
+                    if a and b and b > lo and a < hi:
+                        progs.setdefault(el.get("channel"), []).append((a, b, el.findtext("title") or "", el.findtext("sub-title") or "",
+                                                                       el.findtext("desc") or "", el.findtext("category") or ""))
+                el.clear()
+    except (ET.ParseError, EOFError, OSError, zlib.error) as e:
+        print("  ! zadnji vodič: %s" % e, file=sys.stderr)
+    return {(cc, k): {"names": [nm], "icon": ic, "lists": [("prije", sorted(progs[i]))]}
+            for i, (cc, k, nm, ic) in chans.items() if i in progs and max(p[1] for p in progs[i]) > now}
 
 
 def offset(a, b):
@@ -224,23 +254,27 @@ def offset(a, b):
 
 
 def fix_groups(pool):
-    """Cijeli blok izvora može kasniti za puni sat. Ako se većina kanala slaže oko pomaka, ispravi cijeli blok."""
-    votes = {}
-    for e in pool.values():
-        for g, ps in e["lists"]:
+    """Cijeli blok izvora može kasniti za puni sat. Ako se većina kanala slaže oko pomaka, ispravi cijeli blok,
+    osim kanala za koje je izmjereno da ne kasne (u istom bloku zna biti i takvih)."""
+    votes, on_time = {}, set()
+    for h, e in pool.items():
+        for x, (g, ps) in enumerate(e["lists"]):
             for g2, ps2 in e["lists"]:
                 if g2.startswith("ie_") and g != g2:
                     o = offset(ps2, ps)
                     if o is not None:
                         votes.setdefault(g, []).append(o)
+                        if o == 0:
+                            on_time.add((h, x))
     fix = {}
     for g, v in votes.items():
         o = max(set(v), key=v.count)
-        if not g.startswith("ie_") and o and len(v) >= 10 and v.count(o) >= 0.7 * len(v):
+        if not g.startswith("ie_") and o and len(v) >= 10 and v.count(o) >= 0.6 * len(v):
             fix[g] = o
             print("ispravak vremena: %s kasni %+.2f h (%d od %d kanala)" % (g, o / 3600, v.count(o), len(v)))
-    for e in pool.values():
-        e["lists"] = [(g, [(p[0] - fix[g], p[1] - fix[g]) + p[2:] for p in ps] if g in fix else ps) for g, ps in e["lists"]]
+    for h, e in pool.items():
+        e["lists"] = [(g, [(p[0] - fix[g], p[1] - fix[g]) + p[2:] for p in ps] if g in fix and (h, x) not in on_time else ps)
+                      for x, (g, ps) in enumerate(e["lists"])]
     return fix
 
 
@@ -353,7 +387,7 @@ def main():
 
     blobs, failed = {}, []
     if a.cache:
-        for sid in SOURCES:
+        for sid in [*SOURCES, "prije"]:
             f = os.path.join(a.cache, sid + ".gz")
             if os.path.exists(f):
                 blobs[sid] = open(f, "rb").read()
@@ -364,10 +398,12 @@ def main():
                 blobs[sid] = b
             else:
                 failed.append("%s (%s)" % (sid, err))
-    jobs = [(s, b, lo, hi, None if SOURCES[s][2] else wanted) for s, b in blobs.items()]
-    pool = {}
+    jobs = [(s, b, lo, hi, None if SOURCES[s][2] else wanted) for s, b in blobs.items() if s in SOURCES]
+    pool, partial = {}, []
     with ProcessPoolExecutor(min(4, os.cpu_count() or 2)) as ex:
-        for sid, chans in ex.map(parse, jobs):
+        for sid, chans, broken in ex.map(parse, jobs):
+            if broken:
+                partial.append("%s (%s)" % (sid, broken))
             print("%-14s %4d kanala s programom" % (sid, len(chans)))
             for cc, k, name, icon, ps in chans:
                 e = pool.setdefault((cc, k), {"names": [], "icon": None, "lists": []})
@@ -376,7 +412,8 @@ def main():
                     e["spare"] = e.get("spare") or icon
                 else:
                     e["icon"] = e["icon"] or icon
-                e["lists"].append((sid + ("/mts" if "mts.rs" in (icon or "") else ""), ps))
+                # izvor je spojen od više dijelova, a pojedini dio zna kasniti sat vremena; razlikuju se po logotipu
+                e["lists"].append((sid + ("/mts" if "mts.rs" in (icon or "") else "" if icon else "/bez"), ps))
 
     # duplikat hrvatskog kanala: izbaci ga ako pravi postoji, a vrati mu ime ako ga nema ni jedna druga zemlja
     known = {k for _, k in pool}
@@ -399,6 +436,10 @@ def main():
         if h in pool:
             pool[h]["icon"] = url
     fixed = fix_groups(pool)
+    fresh = len(pool)
+    old = blobs.pop("prije", None) or fetch(("prije", (PRIJE,)))[1]
+    kept_old = previous(old, lo, hi, now, set(pool)) if old else {}
+    pool.update(kept_old)
     same = {}
     for (cc, k), e in pool.items():
         same.setdefault(k, []).append((cc, e))
@@ -481,15 +522,17 @@ def main():
              "Kanala: %d, emisija: %d, datoteka: %.1f MB" % (n_ch, n_pr, os.path.getsize(tmp) / 1e6),
              "Po zemljama: " + ", ".join("%s %d" % (c, per[c]) for c in ORDER if c in per),
              "Nedostupni izvori: " + (", ".join(failed) or "nijedan"),
+             "Nepotpuni izvori: " + (", ".join(partial) or "nijedan"),
+             "Iz prethodnog vodiča: %d kanala" % len(kept_old),
              "Ispravljeni pomaci: " + (", ".join("%s %+.2f h" % (g, -o / 3600) for g, o in fixed.items()) or "nijedan"),
              "Izbačen strani raspored: " + (", ".join(dropped) or "nigdje"),
              "Kanali s playliste: %d od %d" % (hits, len(report)), "", "Bez vodiča:"]
     lines += ["  " + n for n, h in report if not h]
     lines += ["", "Spojeno:"] + ["  %s -> %s (%s)" % (n, pool[h]["names"][0], h[0]) for n, h in report if h]
-    print("\n".join(lines[:7]), "\ntrajanje %.0f s" % (time.time() - t0))
-    if n_ch < MIN_CHANNELS:
+    print("\n".join(lines[:9]), "\ntrajanje %.0f s" % (time.time() - t0))
+    if fresh < MIN_CHANNELS:
         os.remove(tmp)
-        sys.exit("Premalo kanala (%d) - stari vodič ostaje na mjestu." % n_ch)
+        sys.exit("Premalo kanala (%d) - stari vodič ostaje na mjestu." % fresh)
     os.replace(tmp, os.path.join(a.out, "epg.xml.gz"))
     open(os.path.join(a.out, "izvjestaj.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
