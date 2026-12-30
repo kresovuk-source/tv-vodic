@@ -6,6 +6,7 @@ Jedan TV vodič (XMLTV) za hrvatske, srpske, bosanske, slovenske, crnogorske, ma
 - Hrvatski kanali imaju prednost: njemački RTLZWEI ne spaja se s RTL-om 2, strani raspored istoimenog kanala se izbacuje, a `DRUGA_IMENA` i `IZ_DRUGIH` dodaju nazive i kanale kojih u hrvatskim izvorima nema.
 - `kanali.json` su nazivi kanala s playliste za točno spajanje (bez adresa streamova).
 - GitHub Actions slaže vodič triput dnevno i stavlja ga na granu `epg`.
+- Za gledanje snimljenog vodič ide i unatrag: naši kanali i oni s playliste do 3 dana, ostali 30 sati. Izvori daju 16 do 40 sati, a starije emisije prenose se iz prethodnog vodiča.
 
 Link za TiviMate: `https://raw.githubusercontent.com/kresovuk-source/tv-vodic/epg/epg.xml.gz`
 

@@ -32,7 +32,10 @@ TAGS = {"HR": ["HR", "CRO"], "RS": ["RS", "SRB", "SR"], "BA": ["BA", "BIH", "BH"
 T2C = {t: c for c, ts in TAGS.items() for t in ts}
 TAG_RE = "|".join(sorted(T2C, key=len, reverse=True))
 PRIJE = "https://raw.githubusercontent.com/kresovuk-source/tv-vodic/epg/epg.xml.gz"      # zadnji objavljeni vodič
-DAYS, BACK_H, DESC_MAX, MIN_CHANNELS = 4, 6, 350, 700
+DAYS, DESC_MAX, MIN_CHANNELS = 4, 350, 700
+# sati unatrag, za gledanje snimljenog: naši kanali i oni s playliste, pa svi ostali. Izvori daju 16-40 h, ostatak se skuplja
+# iz zadnjeg objavljenog vodiča. Redoslijed izvora i dalje se bira prema onome što tek dolazi (FRESH_H).
+BACK_H, BACK_OTHER_H, FRESH_H = 74, 30, 6
 LANG = {"HR": "hr", "RS": "sr", "BA": "bs", "SI": "sl", "ME": "sr", "MK": "mk", "DE": "de", "AT": "de",
         "UK": "en", "US": "en", "RU": "ru"}
 
@@ -231,8 +234,8 @@ def parse(args):
 
 
 def previous(blob, lo, hi, now, fresh):
-    """Kanali iz zadnjeg objavljenog vodiča kojih danas nema ni u jednom izvoru, dok im program ne istekne."""
-    chans, progs = {}, {}
+    """Zadnji objavljeni vodič: kanali kojih danas nema ni u jednom izvoru, dok im program ne istekne, i odgledane emisije svih ostalih."""
+    chans, progs, past, seen = {}, {}, {}, {}
     try:
         for _, el in ET.iterparse(gzip.GzipFile(fileobj=io.BytesIO(blob))):
             if el.tag == "channel":
@@ -240,21 +243,37 @@ def previous(blob, lo, hi, now, fresh):
                 n = re.match(r"^(.+) \(([A-Z]{2})\)$", el.findtext("display-name") or "")
                 if m and n and n.group(2) in ORDER and m.group(2) == n.group(2).lower():
                     k, cc, ic = m.group(1), n.group(2), el.find("icon")
+                    if (cc, k) in fresh:
+                        past[el.get("id")] = (cc, k)
                     # naše zemlje dijele kanale, pa je svjež program susjeda bolji od starog
                     if not any((c, k) in fresh for c in (NASI if cc in NASI else {cc})) and key(clean(n.group(1))[0]) == k:
                         chans[el.get("id")] = (n.group(2), k, n.group(1), ic.get("src") if ic is not None else None)
                 el.clear()
             elif el.tag == "programme":
-                if el.get("channel") in chans:
+                i = el.get("channel")
+                if i in chans or i in past:
                     a, b = when(el.get("start")), when(el.get("stop"))
-                    if a and b and b > lo and a < hi:
-                        progs.setdefault(el.get("channel"), []).append((a, b, el.findtext("title") or "", el.findtext("sub-title") or "",
-                                                                       el.findtext("desc") or "", el.findtext("category") or ""))
+                    if a and b and b > lo and a < (hi if i in chans else now) and (i in chans or b <= now):
+                        (progs if i in chans else seen).setdefault(i, []).append((a, b, el.findtext("title") or "", el.findtext("sub-title") or "",
+                                                                                  el.findtext("desc") or "", el.findtext("category") or ""))
                 el.clear()
     except (ET.ParseError, EOFError, OSError, zlib.error) as e:
         print("  ! zadnji vodič: %s" % e, file=sys.stderr)
     return {(cc, k): {"names": [nm], "icon": ic, "lists": [("prije", sorted(progs[i]))]}
-            for i, (cc, k, nm, ic) in chans.items() if i in progs and max(p[1] for p in progs[i]) > now}
+            for i, (cc, k, nm, ic) in chans.items() if i in progs and max(p[1] for p in progs[i]) > now}, \
+        {past[i]: sorted(ps) for i, ps in seen.items()}
+
+
+def add_past(ps, old):
+    """Rasporedu dodaj već odgledane emisije kojih izvor više nema."""
+    j, add, last = 0, [], 0
+    for p in old:
+        while j < len(ps) and ps[j][1] <= p[0]:
+            j += 1
+        if p[0] >= last and (j >= len(ps) or ps[j][0] >= p[1]) and not EMPTY.match(p[2]):
+            add.append(p)
+            last = p[1]
+    return sorted(ps + add) if add else ps
 
 
 def offset(a, b):
@@ -323,22 +342,26 @@ def drop_foreign(lists, near, far):
 EMPTY = re.compile(r"(?i)^\s*(najava programa|nema informacij.*|nema podataka.*|program nije dostupan|no information.*|tba)\s*\.?$")
 
 
-def merge(lists, others):
+def merge(lists, others, since=0):
     """Osnova je izvor s kojim se slaže najviše drugih (i iz susjednih zemalja), pa najpotpuniji.
-    Ostali popunjavaju samo rupe; izvor pomaknut u odnosu na osnovu ne koristi se."""
+    Ostali popunjavaju samo rupe; izvor pomaknut u odnosu na osnovu ne koristi se.
+    Izvori se uspoređuju samo po emisijama nakon since, da dulja prošlost nekoga od njih ne pretegne."""
+    late = lambda ps: [p for p in ps if p[1] > since]
+    late_others = [late(q) for q in others]
     if len(lists) > 1:
+        cut = [late(ps) for ps in lists]
         rank = []
-        for i, ps in enumerate(lists):
-            os_ = [offset(ps, q) for q in lists[:i] + lists[i + 1:] + others]
+        for i, ps in enumerate(cut):
+            os_ = [offset(ps, q) for q in cut[:i] + cut[i + 1:] + late_others]
             rank.append((sum(o == 0 for o in os_) - sum(bool(o) for o in os_), sum(p[1] - p[0] for p in ps), -i))
-        lists = [lists[-r[2]] for r in sorted(rank, reverse=True)]
-        lists = lists[:1] + [q for q in lists[1:] if not offset(lists[0], q)]
+        order = [-r[2] for r in sorted(rank, reverse=True)]
+        lists = [lists[order[0]]] + [lists[i] for i in order[1:] if not offset(cut[order[0]], cut[i])]
     full = lists
     # "Najava programa" nije podatak: prvo stvarne emisije, pa isti kanal iz susjedne zemlje ako se termini
     # dokazano poklapaju, a tek na kraju prazne najave
     lists = [[p for p in ps if not EMPTY.match(p[2])] for ps in full]
-    base = max(lists, key=len, default=[])
-    lists += [q for q in others if offset(base, q) == 0] + full
+    base = max((late(ps) for ps in lists), key=len, default=[])
+    lists += [q for q, l in zip(others, late_others) if offset(base, l) == 0] + full
     res = []
     for ps in lists:
         busy = [(p[0], p[1]) for p in res]
@@ -389,7 +412,7 @@ def main():
     a = ap.parse_args()
     t0 = time.time()
     now = int(t0)
-    lo, hi = now - BACK_H * 3600, now + DAYS * 86400
+    lo, hi, since = now - BACK_H * 3600, now + DAYS * 86400, now - FRESH_H * 3600
     mine = []
     p = os.path.join(HERE, "kanali.json")
     if os.path.exists(p):
@@ -428,6 +451,8 @@ def main():
                 partial.append("%s (%s)" % (sid, broken))
             print("%-14s %4d kanala s programom" % (sid, len(chans)))
             for cc, k, name, icon, ps in chans:
+                if ps[-1][1] <= since:              # u izvoru je ostala samo prošlost
+                    continue
                 e = pool.setdefault((cc, k), {"names": [], "icon": None, "lists": []})
                 e["names"].append(name)
                 if icon and "ssc.a1.hr" in icon:      # crni logotipi za bijelu podlogu: samo ako nema drugog
@@ -457,7 +482,7 @@ def main():
     fixed = fix_groups(pool)
     fresh = len(pool)
     old = blobs.pop("prije", None) or fetch(("prije", (PRIJE,)))[1]
-    kept_old = previous(old, lo, hi, now, set(pool)) if old else {}
+    kept_old, past = previous(old, lo, hi, now, set(pool)) if old else ({}, {})
     pool.update(kept_old)
     for (cc, k), e in pool.items():
         e["icon"] = LOGO.get((cc, k)) or (HR_LOGO % ("hrt-" + LOGO_HRT[k]) if k in LOGO_HRT else e["icon"])
@@ -484,7 +509,7 @@ def main():
 
     os.makedirs(a.out, exist_ok=True)
     tmp = os.path.join(a.out, "epg.xml.gz.tmp")
-    used, owner, n_ch, n_pr, dropped = set(), {}, 0, 0, []
+    used, owner, n_ch, n_pr, dropped, back = set(), {}, 0, 0, [], []
     order = sorted(pool, key=lambda x: (ORDER.index(x[0]), x[1]))
     for h, ns in extra.items():
         for n in ns:
@@ -499,11 +524,16 @@ def main():
             own, others = [x[1] for x in e["lists"]], [(c2, x[1]) for c2, e2 in same[k] if c2 != cc for x in e2["lists"]]
             if cc == "HR":
                 near = [q for c2, q in others if c2 in NASI]
-                kept = drop_foreign(own, near, [q for c2, q in others if c2 not in NASI])
+                late = lambda ls: [[p for p in q if p[1] > since] for q in ls]
+                kept = drop_foreign(late(own), late(near), late([q for c2, q in others if c2 not in NASI]))
                 if len(kept) < len(own):
                     dropped.append(e["names"][0])
-                    own, others = kept, [(cc, q) for q in near]
-            ps = merge(own, [q for _, q in others][:8])
+                    own, others = [q for q in own if late([q])[0] in kept], [(cc, q) for q in near]
+            ps = add_past(merge(own, [q for _, q in others][:8], since), past.get(h, []))
+            old_lo = lo if cc in NASI or h in extra else now - BACK_OTHER_H * 3600
+            ps = [p for p in ps if p[1] > old_lo]
+            if cc == "HR":
+                back.append((now - ps[0][0]) / 3600 if ps else 0)
             base = "%s.%s" % (k, cc.lower())
             all_ids = [i for i in dict.fromkeys(by.get(h, []) + [base]) if i not in used]
             used.update(all_ids)
@@ -547,10 +577,11 @@ def main():
              "Iz prethodnog vodiča: %d kanala" % len(kept_old),
              "Ispravljeni pomaci: " + (", ".join("%s %+.2f h" % (g, -o / 3600) for g, o in fixed.items()) or "nijedan"),
              "Izbačen strani raspored: " + (", ".join(dropped) or "nigdje"),
+             "Hrvatski kanali unatrag: najmanje %.0f h, obično %.0f h" % (min(back or [0]), sorted(back or [0])[len(back) // 2]),
              "Kanali s playliste: %d od %d" % (hits, len(report)), "", "Bez vodiča:"]
     lines += ["  " + n for n, h in report if not h]
     lines += ["", "Spojeno:"] + ["  %s -> %s (%s)" % (n, pool[h]["names"][0], h[0]) for n, h in report if h]
-    print("\n".join(lines[:9]), "\ntrajanje %.0f s" % (time.time() - t0))
+    print("\n".join(lines[:10]), "\ntrajanje %.0f s" % (time.time() - t0))
     if fresh < MIN_CHANNELS:
         os.remove(tmp)
         sys.exit("Premalo kanala (%d) - stari vodič ostaje na mjestu." % fresh)
